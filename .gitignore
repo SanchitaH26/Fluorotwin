@@ -1,0 +1,26 @@
+# Secrets and local config (keep the .env.example files tracked)
+backend/.env
+mobile/.env
+.env
+
+# Backend
+backend/.venv/
+.venv/
+__pycache__/
+.pytest_cache/
+backend/uploads/
+backend/*.db
+backend/fluorotwin.db
+
+# Mobile
+mobile/node_modules/
+node_modules/
+mobile/android/
+mobile/ios/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+
+# Editor and OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "FluoroTwin",
+    "slug": "fluorotwin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fluorotwin.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.fluorotwin.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "FluoroTwin uses the camera to photograph your child's teeth for screening."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FluoroTwin reads a tooth photo you choose to upload for screening."
+        }
+      ],
+      "expo-secure-store",
+      "expo-notifications"
+    ],
+    "scheme": "fluorotwin",
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
