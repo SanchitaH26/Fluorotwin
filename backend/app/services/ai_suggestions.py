@@ -61,7 +61,7 @@ def call_groq(user_message: str) -> dict:
             ],
             "response_format": {"type": "json_object"},
             "temperature": 0.3,
-            "max_completion_tokens": 800,
+            "max_completion_tokens": 1500,
         },
         timeout=settings.groq_timeout_seconds,
     )
@@ -107,8 +107,10 @@ def generate_for_case(case_id: int) -> None:
                 row.content = content
                 row.message = None
                 row.model = settings.groq_model
-            except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
-                logger.warning("Suggestion generation failed for case %s", case_id)
+            except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
+                # Log the error type and HTTP status only, never the prompt or the reply.
+                status_code = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else "-"
+                logger.warning("Suggestion generation failed for case %s: %s (status %s)", case_id, type(exc).__name__, status_code)
                 row.status = "unavailable"
                 row.message = UNAVAILABLE_MESSAGE
         db.commit()
